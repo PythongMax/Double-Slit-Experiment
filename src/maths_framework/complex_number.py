@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from src.maths_framework.validation import validate_number
 import math
 
 class ComplexNumber:
@@ -23,29 +23,13 @@ class ComplexNumber:
             TypeError: If either component is not a valid numerical type.
             ValueError: If either component is infinite or NaN.
       """
-        self._validate_number(real, "Real")
-        self._validate_number(imaginary, "Imaginary")
+        validate_number(real, "Real")
+        validate_number(imaginary, "Imaginary")
         
         self.real = real
         self.imaginary = imaginary
 
-    @staticmethod
-    def _validate_number(value:object,name:str) -> None : 
-        """Validates only finite floats or integers.
-        
-            Args:
-                value: Either the real or imaginary component.
-                name: The name of the component.
-        
-            Raises:
-                TypeError: If either component is not a valid numerical type.
-                ValueError: If either component is infinite or NaN.
-            """
-        if isinstance(value,bool) or not isinstance(value,(int,float)):
-            raise TypeError(f"{name} must be a number")
-        
-        if isinstance(value,float) and not math.isfinite(value):
-            raise ValueError(f"{name} must be finite")
+
 
     @staticmethod
     def _validate_operand(other:object) -> None:

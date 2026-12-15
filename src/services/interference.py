@@ -1,24 +1,8 @@
 import math
 
+from src.maths_framework.validation import validate_number
 from src.maths_framework.complex_number import ComplexNumber
 
-def _validate_number(value:object, name:str) -> None:
-    """Validate that a value is a finite real number.
-
-    Args:
-        value: The value to validate.
-        name: The name of the parameter being validated.
-
-    Raises:
-        TypeError: If the value is not an integer or float,
-            or if it is a Boolean.
-        ValueError: If the value is infinite or NaN.
-    """
-    if isinstance(value,bool) or not isinstance(value,(int,float)):
-        raise TypeError(f"{name} must be a number")
-    
-    if isinstance(value, float) and not math.isfinite(value):
-        raise ValueError(f"{name} must be finite")
 
 def calculate_wave(amplitude: float, phase: float) -> ComplexNumber:
     """Calculate the complex amplitude of a wave.
@@ -36,8 +20,8 @@ def calculate_wave(amplitude: float, phase: float) -> ComplexNumber:
                 is negative.
         """
     
-    _validate_number(amplitude, "Amplitude")
-    _validate_number(phase, "Phase")
+    validate_number(amplitude, "Amplitude")
+    validate_number(phase, "Phase")
     
     if amplitude < 0:
         raise ValueError("Amplitude must be non-negative")
