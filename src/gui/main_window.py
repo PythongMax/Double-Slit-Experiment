@@ -31,10 +31,11 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.setWindowTitle(
-            "Double-Slit Experiment Simulator"
+            "Double-Slit Explorer | Quantum Physics Simulator"
         )
-
-        self.resize(1200, 750)
+        
+        self.resize(1350, 850)
+        self.setMinimumSize(1000, 750)
 
         self._particle_points = []
         self._displayed_count = 0
@@ -49,6 +50,10 @@ class MainWindow(QMainWindow):
 
         self._setup_ui()
 
+        self.statusBar().showMessage(
+            "Ready | Double-Slit Explorer v1.0"
+        )
+
     def _setup_ui(self) -> None:
         """Create the main application layout."""
 
@@ -58,13 +63,17 @@ class MainWindow(QMainWindow):
         main_layout = QHBoxLayout(central_widget)
 
         controls = QWidget()
-        controls.setFixedWidth(280)
+        controls.setFixedWidth(320)
 
         controls_layout = QVBoxLayout(controls)
 
-        controls_layout.addWidget(
-            QLabel("Simulation Parameters")
-        )
+        controls_layout.setSpacing(10)
+        controls_layout.setContentsMargins(12, 12, 12, 12)
+
+        parameters_title = QLabel("EXPERIMENT PARAMETERS")
+        parameters_title.setObjectName("sectionTitle")
+
+        controls_layout.addWidget(parameters_title)
 
         form_layout = QFormLayout()
 
@@ -129,14 +138,16 @@ class MainWindow(QMainWindow):
         controls_layout.addLayout(form_layout)
 
         self.run_button = QPushButton("Run Simulation")
+        self.run_button.setObjectName("primaryButton")
         self.reset_button = QPushButton("Reset Parameters")
 
         controls_layout.addWidget(self.run_button)
         controls_layout.addWidget(self.reset_button)
 
-        controls_layout.addWidget(
-            QLabel("Particle Animation")
-        )
+        animation_title = QLabel("PARTICLE ANIMATION")
+        animation_title.setObjectName("sectionTitle")
+
+        controls_layout.addWidget(animation_title)
 
         self.start_button = QPushButton("Start / Resume")
         self.pause_button = QPushButton("Pause")
@@ -252,7 +263,10 @@ class MainWindow(QMainWindow):
             self._draw_particles(
                 detections,
                 parameters["screen_width"],
-            )   
+            )
+            self.statusBar().showMessage(
+                "Simulation generated successfully"
+            )               
 
         except (TypeError, ValueError, ArithmeticError) as error:
             QMessageBox.warning(
@@ -289,14 +303,15 @@ class MainWindow(QMainWindow):
         ax.plot(
             positions_mm,
             intensities,
-            color="royalblue",
+            color="#60a5fa",
+            linewidth=1.8,
         )
 
         ax.set_title("Double-Slit Interference Pattern")
         ax.set_xlabel("Screen position (mm)")
         ax.set_ylabel("Relative intensity")
         ax.set_ylim(0, 4.2)
-        ax.grid(alpha=0.3)
+        ax.grid(color="#334155", alpha=0.5)
 
         self.wave_canvas.refresh()
 
