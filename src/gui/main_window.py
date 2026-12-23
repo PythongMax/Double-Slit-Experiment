@@ -2,6 +2,10 @@ import random
 
 from PySide6.QtWidgets import QMessageBox
 
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QSlider
+from PySide6.QtCore import Qt
+
 from src.gui.plot_canvas import PlotCanvas
 from src.services.screen import generate_interference_pattern
 from src.services.particle import simulate_particles
@@ -31,6 +35,17 @@ class MainWindow(QMainWindow):
         )
 
         self.resize(1200, 750)
+
+        self._particle_points = []
+        self._displayed_count = 0
+        self._particle_scatter = None
+
+        self._animation_timer = QTimer(self)
+        self._animation_timer.setInterval(50)
+
+        self._animation_timer.timeout.connect(
+            self._update_animation
+        )
 
         self._setup_ui()
 
@@ -119,7 +134,49 @@ class MainWindow(QMainWindow):
         controls_layout.addWidget(self.run_button)
         controls_layout.addWidget(self.reset_button)
 
-        controls_layout.addStretch()
+        controls_layout.addWidget(
+            QLabel("Particle Animation")
+        )
+
+        self.start_button = QPushButton("Start / Resume")
+        self.pause_button = QPushButton("Pause")
+        self.restart_button = QPushButton("Restart")
+
+        controls_layout.addWidget(self.start_button)
+        controls_layout.addWidget(self.pause_button)
+        controls_layout.addWidget(self.restart_button)
+
+        self.speed_label = QLabel("Speed: 50 photons/frame")
+
+        self.speed_slider = QSlider(
+            Qt.Orientation.Horizontal
+        )
+
+        self.speed_slider.setRange(10, 500)
+        self.speed_slider.setValue(50)
+        self.speed_slider.setSingleStep(10)
+
+        controls_layout.addWidget(self.speed_label)
+        controls_layout.addWidget(self.speed_slider)
+
+        self.photon_counter = QLabel("Photons: 0 / 0")
+        controls_layout.addWidget(self.photon_counter)
+
+        self.start_button.clicked.connect(
+            self._start_animation
+        )
+
+        self.pause_button.clicked.connect(
+            self._pause_animation
+        )
+
+        self.restart_button.clicked.connect(
+            self._restart_animation
+        )
+
+        self.speed_slider.valueChanged.connect(
+            self._update_speed_label
+        )
 
         self.tabs = QTabWidget()
 
@@ -282,46 +339,139 @@ class MainWindow(QMainWindow):
 
         self.screen_canvas.refresh()
 
-        def _draw_particles(
-            self,
-            detections: list[float],
-            screen_width: float,
-            ) -> None:
-            """Display individual photon detections."""
+    def _draw_particles(
+        self,
+        detections: list[float],
+        screen_width: float,
+    ) -> None:
+        """Prepare the photon animation."""
 
-            self.particle_canvas.clear()
+        self._animation_timer.stop()
 
-            x_positions = [
-                position * 1000 for position in detections
-            ]
+        self.particle_canvas.clear()
 
-            y_positions = [
-            random.uniform(0, 1)
-                for _ in detections
-            ]
+        self._particle_points = [
+            (position * 1000, random.uniform(0, 1))
+            for position in detections
+        ]
 
-            half_width = screen_width * 1000 / 2
+        self._displayed_count = 0
 
-            ax = self.particle_canvas.axes
+        half_width = screen_width * 1000 / 2
 
-            ax.set_facecolor("black")
+        ax = self.particle_canvas.axes
 
-            ax.scatter(
-                x_positions,
-                y_positions,
-                s=1,
-                color="white",
-                alpha=0.7,
+        ax.set_facecolor("black")
+
+        self._particle_scatter = ax.scatter(
+            [],
+            [],
+            s=1,
+            color="white",
+            alpha=0.7,
+        )
+
+        ax.set_xlim(-half_width, half_width)
+        ax.set_ylim(0, 1)
+
+        ax.set_title("Photon Detection Pattern")
+        ax.set_xlabel("Screen position (mm)")
+        ax.set_yticks([])
+
+        self.photon_counter.setText(
+            f"Photons: 0 / {len(self._particle_points)}"
+        )
+
+        self.particle_canvas.refresh()
+
+
+    def _start_animation(self) -> None:
+        """Start or resume photon accumulation."""
+
+        if not self._particle_points:
+            QMessageBox.information(
+                self,
+                "Particle Animation",
+                "Run the simulation first.",
             )
+            return
 
-            ax.set_xlim(-half_width, half_width)
-            ax.set_ylim(0, 1)
+        if self._displayed_count >= len(
+            self._particle_points
+        ):
+            self._restart_animation()
 
-            ax.set_title(
-                f"Photon detections: {len(detections)}"
-            )
+        self.tabs.setCurrentWidget(
+            self.particle_canvas
+        )
 
-            ax.set_xlabel("Screen position (mm)")
-            ax.set_yticks([])
+        self._animation_timer.start()
 
-            self.particle_canvas.refresh()
+    def _pause_animation(self) -> None:
+        """Pause photon accumulation."""
+
+        self._animation_timer.stop()
+
+    def _restart_animation(self) -> None:
+        """Reset the current photon animation."""
+
+        self._animation_timer.stop()
+
+        if self._particle_scatter is None:
+            return
+
+        self._displayed_count = 0
+
+        self._particle_scatter.set_offsets(
+            self._particle_points[:1]
+        )
+
+        self._particle_scatter.set_visible(False)
+
+        self.photon_counter.setText(
+            f"Photons: 0 / {len(self._particle_points)}"
+        )
+
+        self.particle_canvas.draw_idle()
+
+    def _update_animation(self) -> None:
+        """Display the next batch of photon detections."""
+
+        total = len(self._particle_points)
+
+        if total == 0:
+            self._animation_timer.stop()
+            return
+
+        speed = self.speed_slider.value()
+
+        self._displayed_count = min(
+            self._displayed_count + speed,
+            total,
+        )
+
+        visible_points = self._particle_points[
+            :self._displayed_count
+        ]
+
+        self._particle_scatter.set_offsets(
+            visible_points
+        )
+
+        self._particle_scatter.set_visible(True)
+
+        self.photon_counter.setText(
+            f"Photons: {self._displayed_count} / {total}"
+        )
+
+        self.particle_canvas.draw_idle()
+
+        if self._displayed_count >= total:
+            self._animation_timer.stop()
+
+    def _update_speed_label(self, value: int) -> None:
+        """Display the selected animation speed."""
+
+        self.speed_label.setText(
+            f"Speed: {value} photons/frame"
+        )
