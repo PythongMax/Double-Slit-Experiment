@@ -1,3 +1,11 @@
+import random
+
+from PySide6.QtWidgets import QMessageBox
+
+from src.gui.plot_canvas import PlotCanvas
+from src.services.screen import generate_interference_pattern
+from src.services.particle import simulate_particles
+
 from PySide6.QtWidgets import (
     QMainWindow,
     QWidget,
@@ -115,9 +123,21 @@ class MainWindow(QMainWindow):
 
         self.tabs = QTabWidget()
 
-        self.tabs.addTab(QWidget(), "Wave Intensity")
-        self.tabs.addTab(QWidget(), "Detection Screen")
-        self.tabs.addTab(QWidget(), "Particle Simulation")
+        self.wave_canvas = PlotCanvas()
+        self.screen_canvas = PlotCanvas()
+        self.particle_canvas = PlotCanvas()
+
+        self.tabs.addTab(
+            self.wave_canvas, "Wave Intensity"
+        )
+
+        self.tabs.addTab(
+            self.screen_canvas, "Detection Screen"
+        )
+
+        self.tabs.addTab(
+            self.particle_canvas, "Particle Simulation"
+        )
 
         main_layout.addWidget(controls)
         main_layout.addWidget(self.tabs, 1)
@@ -154,11 +174,35 @@ class MainWindow(QMainWindow):
         }
 
     def _run_simulation(self) -> None:
-        """Retrieve the current simulation parameters."""
+        """Calculate and display the simulation results."""
 
         parameters = self._get_parameters()
 
-        print(parameters)
+        particle_count = parameters.pop("particle_count")
+
+        try:
+            positions, intensities = generate_interference_pattern(
+                **parameters
+            )
+
+            detections = simulate_particles(
+                **parameters,
+                particle_count=particle_count,
+            )
+
+            self._draw_wave(positions, intensities)
+            self._draw_screen(positions, intensities)
+            self._draw_particles(
+                detections,
+                parameters["screen_width"],
+            )   
+
+        except (TypeError, ValueError, ArithmeticError) as error:
+            QMessageBox.warning(
+                self,
+                "Simulation Error",
+                str(error),
+            )
 
     def _reset_parameters(self) -> None:
         """Restore the default simulation parameters."""
@@ -169,3 +213,115 @@ class MainWindow(QMainWindow):
         self.width_input.setValue(10)
         self.samples_input.setValue(1000)
         self.photons_input.setValue(5000)
+
+    def _draw_wave(
+        self,
+        positions: list[float],
+        intensities: list[float],
+        ) -> None:
+        """Display the interference intensity graph."""
+
+        self.wave_canvas.clear()
+
+        positions_mm = [
+            position * 1000 for position in positions
+        ]
+
+        ax = self.wave_canvas.axes
+
+        ax.plot(
+            positions_mm,
+            intensities,
+            color="royalblue",
+        )
+
+        ax.set_title("Double-Slit Interference Pattern")
+        ax.set_xlabel("Screen position (mm)")
+        ax.set_ylabel("Relative intensity")
+        ax.set_ylim(0, 4.2)
+        ax.grid(alpha=0.3)
+
+        self.wave_canvas.refresh()
+
+    def _draw_screen(
+        self,
+        positions: list[float],
+        intensities: list[float],
+        ) -> None:
+        """Display the bright and dark interference fringes."""
+
+        self.screen_canvas.clear()
+
+        normalized = [
+            intensity / 4 for intensity in intensities
+        ]
+
+        screen_image = [
+            normalized.copy() for _ in range(100)
+        ]
+
+        ax = self.screen_canvas.axes
+
+        ax.imshow(
+            screen_image,
+            cmap="gray",
+            aspect="auto",
+            vmin=0,
+            vmax=1,
+            extent=[
+                positions[0] * 1000,
+                positions[-1] * 1000,
+                0,
+                1,
+            ],
+        )
+
+        ax.set_title("Detection Screen")
+        ax.set_xlabel("Screen position (mm)")
+        ax.set_yticks([])
+
+        self.screen_canvas.refresh()
+
+        def _draw_particles(
+            self,
+            detections: list[float],
+            screen_width: float,
+            ) -> None:
+            """Display individual photon detections."""
+
+            self.particle_canvas.clear()
+
+            x_positions = [
+                position * 1000 for position in detections
+            ]
+
+            y_positions = [
+            random.uniform(0, 1)
+                for _ in detections
+            ]
+
+            half_width = screen_width * 1000 / 2
+
+            ax = self.particle_canvas.axes
+
+            ax.set_facecolor("black")
+
+            ax.scatter(
+                x_positions,
+                y_positions,
+                s=1,
+                color="white",
+                alpha=0.7,
+            )
+
+            ax.set_xlim(-half_width, half_width)
+            ax.set_ylim(0, 1)
+
+            ax.set_title(
+                f"Photon detections: {len(detections)}"
+            )
+
+            ax.set_xlabel("Screen position (mm)")
+            ax.set_yticks([])
+
+            self.particle_canvas.refresh()
