@@ -1,4 +1,5 @@
 import math
+
 def validate_number(value:object,name:str) -> None : 
         """Validates only finite floats or integers.
         
@@ -36,20 +37,16 @@ Raises:
 
 
 def validate_sample_count(value: object) -> None:
-    """Validate the number of screen sample points.
+    """Validate that the sample count is an integer from 2 to 10000."""
 
-Args:
-    value: The sample count to validate.
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError("Sample count must be an integer")
 
-Raises:
-    TypeError: If the value is not an integer or is a Boolean.
-    ValueError: If the value is smaller than two.
-"""
-    if isinstance(value,bool) or not isinstance(value,int):
-         raise TypeError("Sample count must be an integer")
-    
     if value < 2:
-         raise ValueError("Sample count must be at least 2")
+        raise ValueError("Sample count must be at least 2")
+
+    if value > 10000:
+        raise ValueError("Sample count must not exceed 10000")
     
     
         

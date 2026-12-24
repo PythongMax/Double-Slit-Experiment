@@ -98,3 +98,10 @@ def test_validate_sample_count_invalid_value(value):
 def test_validate_sample_count_invalid_type(value):
     with pytest.raises(TypeError,match="Sample count must be an integer"):
         validate_sample_count(value)
+
+def test_validate_sample_count_above_limit():
+    with pytest.raises(
+        ValueError,
+        match="Sample count must not exceed 10000",
+    ):
+        validate_sample_count(10001)
