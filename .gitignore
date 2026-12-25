@@ -16,3 +16,6 @@ htmlcov/
 
 # VS Code local settings
 .vscode/
+
+# Sphinx build cache
+.sphinx-cache/
