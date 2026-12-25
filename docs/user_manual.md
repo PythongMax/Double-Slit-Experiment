@@ -47,7 +47,7 @@ The alternating bright and dark fringes represent the relative intensity of ligh
 3. Open the Particle Simulation tab.
 4. Click Start / Resume.
 
-![Particle Animation](screenshots/particle-animation.gif)
+![Particle Animation](screenshots/03-particle-animation.gif)
 
 Individual photon detections gradually accumulate to form an interference pattern.
 
@@ -59,7 +59,7 @@ Individual photon detections gradually accumulate to form an interference patter
 - Speed slider: Adjust how many photons are displayed per animation update.
 - Photon counter: Display the number of detected photons.
 
-![Paused Animation](screenshots/04-paused-animation.png)
+![Paused Animation](screenshots/04-paused-animation.gif)
 
 ![Completed Animation](screenshots/05-completed-animation.png)
 
@@ -71,7 +71,7 @@ Click Reset Parameters to restore the default physical parameters.
 
 Click Run Simulation again to generate a new experiment using those values.
 
-![Reset Parameters](screenshots/07-reset-parameters.png)
+![Reset Parameters](screenshots/07-reset-parameters.gif)
 
 ## 8. Error handling
 
