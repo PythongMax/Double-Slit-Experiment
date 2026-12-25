@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Double-Slit Explorer &#8212; Double-Slit Explorer 1.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=8d563738"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="double-slit-explorer">
+<h1>Double-Slit Explorer<a class="headerlink" href="#double-slit-explorer" title="Link to this heading">¶</a></h1>
+<p>Technical documentation for the double-slit experiment simulator.</p>
+<section id="module-src.maths_framework.complex_number">
+<span id="mathematics-framework"></span><h2>Mathematics Framework<a class="headerlink" href="#module-src.maths_framework.complex_number" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.maths_framework.complex_number.</span></span><span class="sig-name descname"><span class="pre">ComplexNumber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">real</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">imaginary</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber" title="Link to this definition">¶</a></dt>
+<dd><p>Represent a complex number in Cartesian form.</p>
+<p>A complex number consists of a real and an
+imaginary component, expressed as a + bi.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.real">
+<span class="sig-name descname"><span class="pre">real</span></span><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.real" title="Link to this definition">¶</a></dt>
+<dd><p>The real component.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.imaginary">
+<span class="sig-name descname"><span class="pre">imaginary</span></span><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.imaginary" title="Link to this definition">¶</a></dt>
+<dd><p>The imaginary component.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">real</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">imaginary</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize a complex number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>real</strong> – The real component.</p></li>
+<li><p><strong>imaginary</strong> – The imaginary component.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If either component is not a valid numerical type.</p></li>
+<li><p><strong>ValueError</strong> – If either component is infinite or NaN.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber._validate_operand">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">_validate_operand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber._validate_operand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber._validate_operand" title="Link to this definition">¶</a></dt>
+<dd><p>Validates only Complex Numbers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – Random object.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>TypeError</strong> – If the object is not a Complex Number.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber.add"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.add" title="Link to this definition">¶</a></dt>
+<dd><p>Add another complex number to this number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The complex number to add.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new ComplexNumber representing the sum.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>TypeError</strong> – If other is not a ComplexNumber.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.subtract">
+<span class="sig-name descname"><span class="pre">subtract</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber.subtract"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.subtract" title="Link to this definition">¶</a></dt>
+<dd><p>Subtract this complex number to other.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The complex number to be subtracted.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new ComplexNumber representing the difference.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>TypeError</strong> – If other is not a ComplexNumber.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.multiply">
+<span class="sig-name descname"><span class="pre">multiply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber.multiply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.multiply" title="Link to this definition">¶</a></dt>
+<dd><p>Multiply this complex number to other.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The complex number to be multiplied.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new ComplexNumber representing the product.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>TypeError</strong> – If other is not a ComplexNumber.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.divide">
+<span class="sig-name descname"><span class="pre">divide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber.divide"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.divide" title="Link to this definition">¶</a></dt>
+<dd><p>Divide this complex number to other.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – The complex number to be divided.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new ComplexNumber representing the quotient.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>TypeError</strong> – If other is not a ComplexNumber.</p></li>
+<li><p><strong>ZeroDivisionError</strong> – If other and self are 0</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.magnitude">
+<span class="sig-name descname"><span class="pre">magnitude</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber.magnitude"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.magnitude" title="Link to this definition">¶</a></dt>
+<dd><p>The magnitude of a Complex Number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The magnitude of the Complex Number</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.maths_framework.complex_number.ComplexNumber.conjugate">
+<span class="sig-name descname"><span class="pre">conjugate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></span><a class="reference internal" href="_modules/src/maths_framework/complex_number.html#ComplexNumber.conjugate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.complex_number.ComplexNumber.conjugate" title="Link to this definition">¶</a></dt>
+<dd><p>The conjugate of a Complex Number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The conjugate of the Complex Number</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function" id="module-src.maths_framework.validation">
+<dt class="sig sig-object py" id="src.maths_framework.validation.validate_number">
+<span class="sig-prename descclassname"><span class="pre">src.maths_framework.validation.</span></span><span class="sig-name descname"><span class="pre">validate_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/maths_framework/validation.html#validate_number"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.validation.validate_number" title="Link to this definition">¶</a></dt>
+<dd><p>Validates only finite floats or integers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – Either the real or imaginary component.</p></li>
+<li><p><strong>name</strong> – The name of the component.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If either component is not a valid numerical type.</p></li>
+<li><p><strong>ValueError</strong> – If either component is infinite or NaN.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.maths_framework.validation.validate_positive_number">
+<span class="sig-prename descclassname"><span class="pre">src.maths_framework.validation.</span></span><span class="sig-name descname"><span class="pre">validate_positive_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/maths_framework/validation.html#validate_positive_number"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.validation.validate_positive_number" title="Link to this definition">¶</a></dt>
+<dd><p>Validate that a value is a positive finite real number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> – The value to validate.</p></li>
+<li><p><strong>name</strong> – The name of the parameter.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If the value is not a valid numerical type.</p></li>
+<li><p><strong>ValueError</strong> – If the value is not finite or is zero or negative.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.maths_framework.validation.validate_sample_count">
+<span class="sig-prename descclassname"><span class="pre">src.maths_framework.validation.</span></span><span class="sig-name descname"><span class="pre">validate_sample_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/maths_framework/validation.html#validate_sample_count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.validation.validate_sample_count" title="Link to this definition">¶</a></dt>
+<dd><p>Validate that the sample count is an integer from 2 to 10000.</p>
+</dd></dl>
+
+<dl class="py function" id="module-src.maths_framework.probability">
+<dt class="sig sig-object py" id="src.maths_framework.probability.normalize_weights">
+<span class="sig-prename descclassname"><span class="pre">src.maths_framework.probability.</span></span><span class="sig-name descname"><span class="pre">normalize_weights</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/src/maths_framework/probability.html#normalize_weights"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.maths_framework.probability.normalize_weights" title="Link to this definition">¶</a></dt>
+<dd><p>Convert non-negative weights into a probability distribution.</p>
+</dd></dl>
+
+</section>
+<section id="module-src.services.interference">
+<span id="simulation-services"></span><h2>Simulation Services<a class="headerlink" href="#module-src.services.interference" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.interference.calculate_wave">
+<span class="sig-prename descclassname"><span class="pre">src.services.interference.</span></span><span class="sig-name descname"><span class="pre">calculate_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></span><a class="reference internal" href="_modules/src/services/interference.html#calculate_wave"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.interference.calculate_wave" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the complex amplitude of a wave.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>amplitude</strong> – Non-negative amplitude of the wave.</p></li>
+<li><p><strong>phase</strong> – Phase of the wave in radians.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The complex representation of the wave.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber">ComplexNumber</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If an argument is not a valid numerical type.</p></li>
+<li><p><strong>ValueError</strong> – If an argument is not finite or the amplitude
+    is negative.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.interference.calculate_intensity">
+<span class="sig-prename descclassname"><span class="pre">src.services.interference.</span></span><span class="sig-name descname"><span class="pre">calculate_intensity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wave1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">wave2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#src.maths_framework.complex_number.ComplexNumber" title="src.maths_framework.complex_number.ComplexNumber"><span class="pre">ComplexNumber</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/src/services/interference.html#calculate_intensity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.interference.calculate_intensity" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the intensity using 2 waves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>wave1</strong> – Amplitude of the first wave</p></li>
+<li><p><strong>wave2</strong> – Amplitude of the second wave</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The squared magnitude of the combined waves.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If either wave is not a ComplexNumber.</p></li>
+<li><p><strong>ValueError</strong> – If the combined complex amplitude is not finite.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.interference.calculate_interference">
+<span class="sig-prename descclassname"><span class="pre">src.services.interference.</span></span><span class="sig-name descname"><span class="pre">calculate_interference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amplitude1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/src/services/interference.html#calculate_interference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.interference.calculate_interference" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate interference intensity from two waves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>amplitude1</strong> – Non-negative amplitude of the first wave.</p></li>
+<li><p><strong>phase1</strong> – Phase of the first wave in radians.</p></li>
+<li><p><strong>amplitude2</strong> – Non-negative amplitude of the second wave.</p></li>
+<li><p><strong>phase2</strong> – Phase of the second wave in radians.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The resulting relative interference intensity.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If an argument is not a valid numerical type.</p></li>
+<li><p><strong>ValueError</strong> – If an argument is not finite, an amplitude
+    is negative, or the combined amplitude is not finite.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function" id="module-src.services.screen">
+<dt class="sig sig-object py" id="src.services.screen.calculate_path_difference">
+<span class="sig-prename descclassname"><span class="pre">src.services.screen.</span></span><span class="sig-name descname"><span class="pre">calculate_path_difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slit_separation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/src/services/screen.html#calculate_path_difference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.screen.calculate_path_difference" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the path difference between two waves reaching the screen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>slit_separation</strong> – Distance between the two slits in metres.</p></li>
+<li><p><strong>screen_distance</strong> – Distance from the slits to the screen in metres.</p></li>
+<li><p><strong>screen_position</strong> – Position relative to the screen centre in metres.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Signed path difference in metres.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If an argument is not a valid numerical type.</p></li>
+<li><p><strong>ValueError</strong> – If an argument is not finite or a required
+    positive parameter is zero or negative.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.screen.calculate_phase_difference">
+<span class="sig-prename descclassname"><span class="pre">src.services.screen.</span></span><span class="sig-name descname"><span class="pre">calculate_phase_difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_difference</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/src/services/screen.html#calculate_phase_difference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.screen.calculate_phase_difference" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the phase difference between two waves.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path_difference</strong> – Signed path difference in metres.</p></li>
+<li><p><strong>wavelength</strong> – Wavelength of the light in metres.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Phase difference in radians.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If an argument is not a valid numerical type.</p></li>
+<li><p><strong>ValueError</strong> – If an argument is not finite or the wavelength
+    is zero or negative.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.screen.calculate_screen_intensity">
+<span class="sig-prename descclassname"><span class="pre">src.services.screen.</span></span><span class="sig-name descname"><span class="pre">calculate_screen_intensity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slit_separation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/src/services/screen.html#calculate_screen_intensity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.screen.calculate_screen_intensity" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate the relative light intensity at a screen position.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>slit_separation</strong> – Distance between the slits in metres.</p></li>
+<li><p><strong>screen_distance</strong> – Distance to the screen in metres.</p></li>
+<li><p><strong>screen_position</strong> – Position relative to the screen centre in metres.</p></li>
+<li><p><strong>wavelength</strong> – Wavelength of light in metres.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Relative intensity, theoretically between 0 and 4.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If an argument has an invalid type.</p></li>
+<li><p><strong>ValueError</strong> – If a physical parameter is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.screen.generate_screen_positions">
+<span class="sig-prename descclassname"><span class="pre">src.services.screen.</span></span><span class="sig-name descname"><span class="pre">generate_screen_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/src/services/screen.html#generate_screen_positions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.screen.generate_screen_positions" title="Link to this definition">¶</a></dt>
+<dd><p>Generate equally spaced positions across the detection screen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>screen_width</strong> – Total width of the screen in metres.</p></li>
+<li><p><strong>sample_count</strong> – Number of positions to generate.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Screen positions including both endpoints.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[float]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If an argument has an invalid type.</p></li>
+<li><p><strong>ValueError</strong> – If the screen width or sample count is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.screen.generate_interference_pattern">
+<span class="sig-prename descclassname"><span class="pre">src.services.screen.</span></span><span class="sig-name descname"><span class="pre">generate_interference_pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slit_separation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/src/services/screen.html#generate_interference_pattern"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.screen.generate_interference_pattern" title="Link to this definition">¶</a></dt>
+<dd><p>Generate the interference intensity distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>slit_separation</strong> – Distance between the slits in metres.</p></li>
+<li><p><strong>screen_distance</strong> – Distance to the screen in metres.</p></li>
+<li><p><strong>wavelength</strong> – Wavelength of light in metres.</p></li>
+<li><p><strong>screen_width</strong> – Width of the screen in metres.</p></li>
+<li><p><strong>sample_count</strong> – Number of sampled screen positions.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Screen positions and their corresponding intensities.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[list[float], list[float]]</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If an argument has an invalid type.</p></li>
+<li><p><strong>ValueError</strong> – If an experimental parameter is invalid.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function" id="module-src.services.particle">
+<dt class="sig sig-object py" id="src.services.particle.sample_detections">
+<span class="sig-prename descclassname"><span class="pre">src.services.particle.</span></span><span class="sig-name descname"><span class="pre">sample_detections</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intensities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">particle_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/src/services/particle.html#sample_detections"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.particle.sample_detections" title="Link to this definition">¶</a></dt>
+<dd><p>Sample photons from an existing intensity distribution.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.services.particle.simulate_particles">
+<span class="sig-prename descclassname"><span class="pre">src.services.particle.</span></span><span class="sig-name descname"><span class="pre">simulate_particles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slit_separation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">particle_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/src/services/particle.html#simulate_particles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.services.particle.simulate_particles" title="Link to this definition">¶</a></dt>
+<dd><p>Simulate photon detections using physical parameters.</p>
+</dd></dl>
+
+</section>
+<section id="module-src.gui.main_window">
+<span id="graphical-user-interface"></span><h2>Graphical User Interface<a class="headerlink" href="#module-src.gui.main_window" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.gui.main_window.</span></span><span class="sig-name descname"><span class="pre">MainWindow</span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow" title="Link to this definition">¶</a></dt>
+<dd><p>Main window of the double-slit experiment simulator.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._setup_ui">
+<span class="sig-name descname"><span class="pre">_setup_ui</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._setup_ui"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._setup_ui" title="Link to this definition">¶</a></dt>
+<dd><p>Create the main application layout.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._get_parameters">
+<span class="sig-name descname"><span class="pre">_get_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._get_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._get_parameters" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieve simulation parameters in SI units.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._run_simulation">
+<span class="sig-name descname"><span class="pre">_run_simulation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._run_simulation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._run_simulation" title="Link to this definition">¶</a></dt>
+<dd><p>Calculate and display the simulation results.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._reset_parameters">
+<span class="sig-name descname"><span class="pre">_reset_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._reset_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._reset_parameters" title="Link to this definition">¶</a></dt>
+<dd><p>Restore the default simulation parameters.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._draw_wave">
+<span class="sig-name descname"><span class="pre">_draw_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intensities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._draw_wave"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._draw_wave" title="Link to this definition">¶</a></dt>
+<dd><p>Display the interference intensity graph.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._draw_screen">
+<span class="sig-name descname"><span class="pre">_draw_screen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intensities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._draw_screen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._draw_screen" title="Link to this definition">¶</a></dt>
+<dd><p>Display the bright and dark interference fringes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._draw_particles">
+<span class="sig-name descname"><span class="pre">_draw_particles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">detections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._draw_particles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._draw_particles" title="Link to this definition">¶</a></dt>
+<dd><p>Prepare the photon animation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._start_animation">
+<span class="sig-name descname"><span class="pre">_start_animation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._start_animation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._start_animation" title="Link to this definition">¶</a></dt>
+<dd><p>Start or resume photon accumulation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._pause_animation">
+<span class="sig-name descname"><span class="pre">_pause_animation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._pause_animation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._pause_animation" title="Link to this definition">¶</a></dt>
+<dd><p>Pause photon accumulation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._restart_animation">
+<span class="sig-name descname"><span class="pre">_restart_animation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._restart_animation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._restart_animation" title="Link to this definition">¶</a></dt>
+<dd><p>Reset the current photon animation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._update_animation">
+<span class="sig-name descname"><span class="pre">_update_animation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._update_animation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._update_animation" title="Link to this definition">¶</a></dt>
+<dd><p>Display the next batch of photon detections.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.main_window.MainWindow._update_speed_label">
+<span class="sig-name descname"><span class="pre">_update_speed_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/main_window.html#MainWindow._update_speed_label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.main_window.MainWindow._update_speed_label" title="Link to this definition">¶</a></dt>
+<dd><p>Display the selected animation speed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class" id="module-src.gui.plot_canvas">
+<dt class="sig sig-object py" id="src.gui.plot_canvas.PlotCanvas">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.gui.plot_canvas.</span></span><span class="sig-name descname"><span class="pre">PlotCanvas</span></span><a class="reference internal" href="_modules/src/gui/plot_canvas.html#PlotCanvas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.plot_canvas.PlotCanvas" title="Link to this definition">¶</a></dt>
+<dd><p>Reusable dark-themed Matplotlib canvas.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.plot_canvas.PlotCanvas.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/plot_canvas.html#PlotCanvas.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.plot_canvas.PlotCanvas.__init__" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.plot_canvas.PlotCanvas._apply_theme">
+<span class="sig-name descname"><span class="pre">_apply_theme</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/plot_canvas.html#PlotCanvas._apply_theme"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.plot_canvas.PlotCanvas._apply_theme" title="Link to this definition">¶</a></dt>
+<dd><p>Apply consistent colors to the graph.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.plot_canvas.PlotCanvas.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/plot_canvas.html#PlotCanvas.clear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.plot_canvas.PlotCanvas.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Remove the previous visualization.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.gui.plot_canvas.PlotCanvas.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/plot_canvas.html#PlotCanvas.refresh"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.plot_canvas.PlotCanvas.refresh" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the displayed visualization.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-src.gui.styles">Visual styles for the desktop application.</p>
+</section>
+<section id="module-src.gui.wave_plot">
+<span id="visualization-examples"></span><h2>Visualization Examples<a class="headerlink" href="#module-src.gui.wave_plot" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.gui.wave_plot.show_wave_plot">
+<span class="sig-prename descclassname"><span class="pre">src.gui.wave_plot.</span></span><span class="sig-name descname"><span class="pre">show_wave_plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/wave_plot.html#show_wave_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.wave_plot.show_wave_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Display the double-slit interference intensity pattern.</p>
+</dd></dl>
+
+<dl class="py function" id="module-src.gui.screen_plot">
+<dt class="sig sig-object py" id="src.gui.screen_plot.show_screen_plot">
+<span class="sig-prename descclassname"><span class="pre">src.gui.screen_plot.</span></span><span class="sig-name descname"><span class="pre">show_screen_plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/screen_plot.html#show_screen_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.screen_plot.show_screen_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Display the bright and dark fringes of the interference pattern.</p>
+</dd></dl>
+
+<dl class="py function" id="module-src.gui.particle_plot">
+<dt class="sig sig-object py" id="src.gui.particle_plot.show_particle_plot">
+<span class="sig-prename descclassname"><span class="pre">src.gui.particle_plot.</span></span><span class="sig-name descname"><span class="pre">show_particle_plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/particle_plot.html#show_particle_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.particle_plot.show_particle_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Display simulated photon detections on the screen.</p>
+</dd></dl>
+
+<dl class="py function" id="module-src.gui.particle_animation">
+<dt class="sig sig-object py" id="src.gui.particle_animation.show_particle_animation">
+<span class="sig-prename descclassname"><span class="pre">src.gui.particle_animation.</span></span><span class="sig-name descname"><span class="pre">show_particle_animation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/src/gui/particle_animation.html#show_particle_animation"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.gui.particle_animation.show_particle_animation" title="Link to this definition">¶</a></dt>
+<dd><p>Animate the accumulation of photon detections.</p>
+</dd></dl>
+
+</section>
+<section id="module-main">
+<span id="application-entry-point"></span><h2>Application Entry Point<a class="headerlink" href="#module-main" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/main.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#main.main" title="Link to this definition">¶</a></dt>
+<dd><p>Launch the double-slit experiment application.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">Double-Slit Explorer</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

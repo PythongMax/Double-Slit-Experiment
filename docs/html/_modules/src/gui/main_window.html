@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>src.gui.main_window &#8212; Double-Slit Explorer 1.0.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/alabaster.css?v=27fed22d" />
+    <script src="../../../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+   
+  <link rel="stylesheet" href="../../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Source code for src.gui.main_window</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QMessageBox</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">QTimer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="n">QSlider</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtCore</span><span class="w"> </span><span class="kn">import</span> <span class="n">Qt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.gui.plot_canvas</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlotCanvas</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.services.screen</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_interference_pattern</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.services.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample_detections</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">PySide6.QtWidgets</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">QMainWindow</span><span class="p">,</span>
+    <span class="n">QWidget</span><span class="p">,</span>
+    <span class="n">QHBoxLayout</span><span class="p">,</span>
+    <span class="n">QVBoxLayout</span><span class="p">,</span>
+    <span class="n">QLabel</span><span class="p">,</span>
+    <span class="n">QPushButton</span><span class="p">,</span>
+    <span class="n">QTabWidget</span><span class="p">,</span>
+    <span class="n">QFormLayout</span><span class="p">,</span>
+    <span class="n">QSpinBox</span><span class="p">,</span>
+    <span class="n">QDoubleSpinBox</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="MainWindow">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MainWindow</span><span class="p">(</span><span class="n">QMainWindow</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Main window of the double-slit experiment simulator."""</span>
+
+<div class="viewcode-block" id="MainWindow.__init__">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">setWindowTitle</span><span class="p">(</span>
+            <span class="s2">"Double-Slit Explorer | Quantum Physics Simulator"</span>
+        <span class="p">)</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="mi">1350</span><span class="p">,</span> <span class="mi">850</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setMinimumSize</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">750</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_scatter</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span> <span class="o">=</span> <span class="n">QTimer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">setInterval</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">timeout</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_animation</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_setup_ui</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">statusBar</span><span class="p">()</span><span class="o">.</span><span class="n">showMessage</span><span class="p">(</span>
+            <span class="s2">"Ready | Double-Slit Explorer v1.0"</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._setup_ui">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._setup_ui">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_setup_ui</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Create the main application layout."""</span>
+
+        <span class="n">central_widget</span> <span class="o">=</span> <span class="n">QWidget</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">setCentralWidget</span><span class="p">(</span><span class="n">central_widget</span><span class="p">)</span>
+
+        <span class="n">main_layout</span> <span class="o">=</span> <span class="n">QHBoxLayout</span><span class="p">(</span><span class="n">central_widget</span><span class="p">)</span>
+
+        <span class="n">controls</span> <span class="o">=</span> <span class="n">QWidget</span><span class="p">()</span>
+        <span class="n">controls</span><span class="o">.</span><span class="n">setFixedWidth</span><span class="p">(</span><span class="mi">320</span><span class="p">)</span>
+
+        <span class="n">controls_layout</span> <span class="o">=</span> <span class="n">QVBoxLayout</span><span class="p">(</span><span class="n">controls</span><span class="p">)</span>
+
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">setSpacing</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">setContentsMargins</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+
+        <span class="n">parameters_title</span> <span class="o">=</span> <span class="n">QLabel</span><span class="p">(</span><span class="s2">"EXPERIMENT PARAMETERS"</span><span class="p">)</span>
+        <span class="n">parameters_title</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">"sectionTitle"</span><span class="p">)</span>
+
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">parameters_title</span><span class="p">)</span>
+
+        <span class="n">form_layout</span> <span class="o">=</span> <span class="n">QFormLayout</span><span class="p">()</span>
+
+        <span class="c1"># Wavelength</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_input</span> <span class="o">=</span> <span class="n">QSpinBox</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_input</span><span class="o">.</span><span class="n">setRange</span><span class="p">(</span><span class="mi">380</span><span class="p">,</span> <span class="mi">750</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_input</span><span class="o">.</span><span class="n">setSuffix</span><span class="p">(</span><span class="s2">" nm"</span><span class="p">)</span>
+
+        <span class="c1"># Slit separation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span> <span class="o">=</span> <span class="n">QDoubleSpinBox</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span><span class="o">.</span><span class="n">setDecimals</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span><span class="o">.</span><span class="n">setRange</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span><span class="o">.</span><span class="n">setSingleStep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span><span class="o">.</span><span class="n">setSuffix</span><span class="p">(</span><span class="s2">" mm"</span><span class="p">)</span>
+
+        <span class="c1"># Screen distance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span> <span class="o">=</span> <span class="n">QDoubleSpinBox</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span><span class="o">.</span><span class="n">setRange</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span><span class="o">.</span><span class="n">setSingleStep</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span><span class="o">.</span><span class="n">setSuffix</span><span class="p">(</span><span class="s2">" m"</span><span class="p">)</span>
+
+        <span class="c1"># Screen width</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width_input</span> <span class="o">=</span> <span class="n">QDoubleSpinBox</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width_input</span><span class="o">.</span><span class="n">setRange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width_input</span><span class="o">.</span><span class="n">setSuffix</span><span class="p">(</span><span class="s2">" mm"</span><span class="p">)</span>
+
+        <span class="c1"># Sample count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">samples_input</span> <span class="o">=</span> <span class="n">QSpinBox</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">samples_input</span><span class="o">.</span><span class="n">setRange</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">samples_input</span><span class="o">.</span><span class="n">setSingleStep</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">samples_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+
+        <span class="c1"># Photon count</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">photons_input</span> <span class="o">=</span> <span class="n">QSpinBox</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">photons_input</span><span class="o">.</span><span class="n">setRange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100000</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">photons_input</span><span class="o">.</span><span class="n">setSingleStep</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">photons_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">5000</span><span class="p">)</span>
+
+        <span class="n">form_layout</span><span class="o">.</span><span class="n">addRow</span><span class="p">(</span>
+            <span class="s2">"Wavelength:"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_input</span>
+        <span class="p">)</span>
+        <span class="n">form_layout</span><span class="o">.</span><span class="n">addRow</span><span class="p">(</span>
+            <span class="s2">"Slit separation:"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span>
+        <span class="p">)</span>
+        <span class="n">form_layout</span><span class="o">.</span><span class="n">addRow</span><span class="p">(</span>
+            <span class="s2">"Screen distance:"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span>
+        <span class="p">)</span>
+        <span class="n">form_layout</span><span class="o">.</span><span class="n">addRow</span><span class="p">(</span>
+            <span class="s2">"Screen width:"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width_input</span>
+        <span class="p">)</span>
+        <span class="n">form_layout</span><span class="o">.</span><span class="n">addRow</span><span class="p">(</span>
+            <span class="s2">"Samples:"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples_input</span>
+        <span class="p">)</span>
+        <span class="n">form_layout</span><span class="o">.</span><span class="n">addRow</span><span class="p">(</span>
+            <span class="s2">"Photons:"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">photons_input</span>
+        <span class="p">)</span>
+
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addLayout</span><span class="p">(</span><span class="n">form_layout</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">run_button</span> <span class="o">=</span> <span class="n">QPushButton</span><span class="p">(</span><span class="s2">"Run Simulation"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">run_button</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">"primaryButton"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_button</span> <span class="o">=</span> <span class="n">QPushButton</span><span class="p">(</span><span class="s2">"Reset Parameters"</span><span class="p">)</span>
+
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">run_button</span><span class="p">)</span>
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reset_button</span><span class="p">)</span>
+
+        <span class="n">animation_title</span> <span class="o">=</span> <span class="n">QLabel</span><span class="p">(</span><span class="s2">"PARTICLE ANIMATION"</span><span class="p">)</span>
+        <span class="n">animation_title</span><span class="o">.</span><span class="n">setObjectName</span><span class="p">(</span><span class="s2">"sectionTitle"</span><span class="p">)</span>
+
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">animation_title</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_button</span> <span class="o">=</span> <span class="n">QPushButton</span><span class="p">(</span><span class="s2">"Start / Resume"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pause_button</span> <span class="o">=</span> <span class="n">QPushButton</span><span class="p">(</span><span class="s2">"Pause"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">restart_button</span> <span class="o">=</span> <span class="n">QPushButton</span><span class="p">(</span><span class="s2">"Restart"</span><span class="p">)</span>
+
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_button</span><span class="p">)</span>
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pause_button</span><span class="p">)</span>
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">restart_button</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_label</span> <span class="o">=</span> <span class="n">QLabel</span><span class="p">(</span><span class="s2">"Speed: 50 photons/frame"</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_slider</span> <span class="o">=</span> <span class="n">QSlider</span><span class="p">(</span>
+            <span class="n">Qt</span><span class="o">.</span><span class="n">Orientation</span><span class="o">.</span><span class="n">Horizontal</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_slider</span><span class="o">.</span><span class="n">setRange</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_slider</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_slider</span><span class="o">.</span><span class="n">setSingleStep</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">speed_label</span><span class="p">)</span>
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">speed_slider</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">photon_counter</span> <span class="o">=</span> <span class="n">QLabel</span><span class="p">(</span><span class="s2">"Photons: 0 / 0"</span><span class="p">)</span>
+        <span class="n">controls_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">photon_counter</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_button</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_start_animation</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">pause_button</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_pause_animation</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">restart_button</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_restart_animation</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_slider</span><span class="o">.</span><span class="n">valueChanged</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_update_speed_label</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">tabs</span> <span class="o">=</span> <span class="n">QTabWidget</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">wave_canvas</span> <span class="o">=</span> <span class="n">PlotCanvas</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">screen_canvas</span> <span class="o">=</span> <span class="n">PlotCanvas</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span> <span class="o">=</span> <span class="n">PlotCanvas</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">tabs</span><span class="o">.</span><span class="n">addTab</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wave_canvas</span><span class="p">,</span> <span class="s2">"Wave Intensity"</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">tabs</span><span class="o">.</span><span class="n">addTab</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">screen_canvas</span><span class="p">,</span> <span class="s2">"Detection Screen"</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">tabs</span><span class="o">.</span><span class="n">addTab</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span><span class="p">,</span> <span class="s2">"Particle Simulation"</span>
+        <span class="p">)</span>
+
+        <span class="n">main_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="n">controls</span><span class="p">)</span>
+        <span class="n">main_layout</span><span class="o">.</span><span class="n">addWidget</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tabs</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">run_button</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_run_simulation</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_button</span><span class="o">.</span><span class="n">clicked</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_reset_parameters</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._get_parameters">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._get_parameters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Retrieve simulation parameters in SI units."""</span>
+
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"wavelength"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_input</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1e-9</span><span class="p">,</span>
+
+            <span class="s2">"slit_separation"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1e-3</span><span class="p">,</span>
+
+            <span class="s2">"screen_distance"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span>
+
+            <span class="s2">"screen_width"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">width_input</span><span class="o">.</span><span class="n">value</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1e-3</span><span class="p">,</span>
+
+            <span class="s2">"sample_count"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">samples_input</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span>
+
+            <span class="s2">"particle_count"</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">photons_input</span><span class="o">.</span><span class="n">value</span><span class="p">(),</span>
+        <span class="p">}</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._run_simulation">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._run_simulation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run_simulation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Calculate and display the simulation results."""</span>
+
+        <span class="n">parameters</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_parameters</span><span class="p">()</span>
+
+        <span class="n">particle_count</span> <span class="o">=</span> <span class="n">parameters</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"particle_count"</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">positions</span><span class="p">,</span> <span class="n">intensities</span> <span class="o">=</span> <span class="n">generate_interference_pattern</span><span class="p">(</span>
+                <span class="o">**</span><span class="n">parameters</span>
+            <span class="p">)</span>
+
+            <span class="n">detections</span> <span class="o">=</span> <span class="n">sample_detections</span><span class="p">(</span>
+                <span class="n">positions</span><span class="p">,</span>
+                <span class="n">intensities</span><span class="p">,</span>
+                <span class="n">particle_count</span><span class="p">,</span>
+            <span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">_draw_wave</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">intensities</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_draw_screen</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">intensities</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_draw_particles</span><span class="p">(</span>
+                <span class="n">detections</span><span class="p">,</span>
+                <span class="n">parameters</span><span class="p">[</span><span class="s2">"screen_width"</span><span class="p">],</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">statusBar</span><span class="p">()</span><span class="o">.</span><span class="n">showMessage</span><span class="p">(</span>
+                <span class="s2">"Simulation generated successfully"</span>
+            <span class="p">)</span>               
+
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">ArithmeticError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="n">QMessageBox</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="bp">self</span><span class="p">,</span>
+                <span class="s2">"Simulation Error"</span><span class="p">,</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._reset_parameters">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._reset_parameters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_reset_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Restore the default simulation parameters."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">wavelength_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">slit_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">distance_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">samples_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">photons_input</span><span class="o">.</span><span class="n">setValue</span><span class="p">(</span><span class="mi">5000</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._draw_wave">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._draw_wave">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_wave</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">positions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="n">intensities</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Display the interference intensity graph."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">wave_canvas</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="n">positions_mm</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">position</span> <span class="o">*</span> <span class="mi">1000</span> <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">positions</span>
+        <span class="p">]</span>
+
+        <span class="n">ax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">wave_canvas</span><span class="o">.</span><span class="n">axes</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+            <span class="n">positions_mm</span><span class="p">,</span>
+            <span class="n">intensities</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"#60a5fa"</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.8</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Double-Slit Interference Pattern"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Screen position (mm)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Relative intensity"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">wave_canvas</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._draw_screen">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._draw_screen">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_screen</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">positions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="n">intensities</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Display the bright and dark interference fringes."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">screen_canvas</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="n">normalized</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">intensity</span> <span class="o">/</span> <span class="mi">4</span> <span class="k">for</span> <span class="n">intensity</span> <span class="ow">in</span> <span class="n">intensities</span>
+        <span class="p">]</span>
+
+        <span class="n">screen_image</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">normalized</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+        <span class="p">]</span>
+
+        <span class="n">ax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">screen_canvas</span><span class="o">.</span><span class="n">axes</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span>
+            <span class="n">screen_image</span><span class="p">,</span>
+            <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span>
+            <span class="n">aspect</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
+            <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+            <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">extent</span><span class="o">=</span><span class="p">[</span>
+                <span class="n">positions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">,</span>
+                <span class="n">positions</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">,</span>
+                <span class="mi">0</span><span class="p">,</span>
+                <span class="mi">1</span><span class="p">,</span>
+            <span class="p">],</span>
+        <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Detection Screen"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Screen position (mm)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">screen_canvas</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._draw_particles">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._draw_particles">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw_particles</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">detections</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="n">screen_width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Prepare the photon animation."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">position</span> <span class="o">*</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">position</span> <span class="ow">in</span> <span class="n">detections</span>
+        <span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="n">half_width</span> <span class="o">=</span> <span class="n">screen_width</span> <span class="o">*</span> <span class="mi">1000</span> <span class="o">/</span> <span class="mi">2</span>
+
+        <span class="n">ax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span><span class="o">.</span><span class="n">axes</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"black"</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_scatter</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+            <span class="p">[],</span>
+            <span class="p">[],</span>
+            <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="n">half_width</span><span class="p">,</span> <span class="n">half_width</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Photon Detection Pattern"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Screen position (mm)"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">photon_counter</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Photons: 0 / </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="MainWindow._start_animation">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._start_animation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_start_animation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Start or resume photon accumulation."""</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span><span class="p">:</span>
+            <span class="n">QMessageBox</span><span class="o">.</span><span class="n">information</span><span class="p">(</span>
+                <span class="bp">self</span><span class="p">,</span>
+                <span class="s2">"Particle Animation"</span><span class="p">,</span>
+                <span class="s2">"Run the simulation first."</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_restart_animation</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">tabs</span><span class="o">.</span><span class="n">setCurrentWidget</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">start</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._pause_animation">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._pause_animation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_pause_animation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Pause photon accumulation."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._restart_animation">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._restart_animation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_restart_animation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Reset the current photon animation."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_particle_scatter</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_scatter</span><span class="o">.</span><span class="n">set_offsets</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_scatter</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">photon_counter</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Photons: 0 / </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span><span class="o">.</span><span class="n">draw_idle</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._update_animation">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._update_animation">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update_animation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Display the next batch of photon detections."""</span>
+
+        <span class="n">total</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">total</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+            <span class="k">return</span>
+
+        <span class="n">speed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">speed_slider</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span> <span class="o">+</span> <span class="n">speed</span><span class="p">,</span>
+            <span class="n">total</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">visible_points</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_particle_points</span><span class="p">[</span>
+            <span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span>
+        <span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_scatter</span><span class="o">.</span><span class="n">set_offsets</span><span class="p">(</span>
+            <span class="n">visible_points</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_particle_scatter</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">photon_counter</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Photons: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">particle_canvas</span><span class="o">.</span><span class="n">draw_idle</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_displayed_count</span> <span class="o">&gt;=</span> <span class="n">total</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_animation_timer</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="MainWindow._update_speed_label">
+<a class="viewcode-back" href="../../../index.html#src.gui.main_window.MainWindow._update_speed_label">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_update_speed_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Display the selected animation speed."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">speed_label</span><span class="o">.</span><span class="n">setText</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Speed: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2"> photons/frame"</span>
+        <span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../../index.html">Double-Slit Explorer</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../../index.html">Documentation overview</a><ul>
+  <li><a href="../../index.html">Module code</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.1</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

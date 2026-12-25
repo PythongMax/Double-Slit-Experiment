@@ -124,6 +124,13 @@ Photon detections are generated statistically from the interference intensity di
 
 The vertical dimension of the detection image is illustrative.
 
+## Documentation
+
+- [User Manual](docs/user_manual.md)
+- [Technical Documentation](docs/html/index.html)
+- [HTML Coverage Report](docs/coverage-html/index.html)
+- [XML Coverage Report](docs/coverage.xml)
+
 ## Author
 
 Maxim Dragușciuc

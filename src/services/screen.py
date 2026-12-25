@@ -66,6 +66,21 @@ def calculate_screen_intensity(
     screen_position: float,
     wavelength: float,
 ) -> float:
+    """Calculate the relative light intensity at a screen position.
+
+Args:
+    slit_separation: Distance between the slits in metres.
+    screen_distance: Distance to the screen in metres.
+    screen_position: Position relative to the screen centre in metres.
+    wavelength: Wavelength of light in metres.
+
+Returns:
+    float: Relative intensity, theoretically between 0 and 4.
+
+Raises:
+    TypeError: If an argument has an invalid type.
+    ValueError: If a physical parameter is invalid.
+"""
 
     path_difference = calculate_path_difference(slit_separation, screen_distance, screen_position,)
     phase_difference = calculate_phase_difference(path_difference,wavelength)
@@ -73,22 +88,18 @@ def calculate_screen_intensity(
     return intensity
 
 def generate_screen_positions(screen_width: float, sample_count: int,) -> list[float]:
-    """Calculate the relative light intensity at a screen position.
-
-Assumes two coherent waves with equal unit amplitudes.
+    """Generate equally spaced positions across the detection screen.
 
 Args:
-    slit_separation: Distance between the slits in metres.
-    screen_distance: Distance to the screen in metres.
-    screen_position: Position relative to the screen centre in metres.
-    wavelength: Wavelength of the light in metres.
+    screen_width: Total width of the screen in metres.
+    sample_count: Number of positions to generate.
 
 Returns:
-    float: Relative intensity, theoretically between 0 and 4.
+    list[float]: Screen positions including both endpoints.
 
 Raises:
-    TypeError: If an argument is not a valid numerical type.
-    ValueError: If a physical parameter is invalid.
+    TypeError: If an argument has an invalid type.
+    ValueError: If the screen width or sample count is invalid.
 """
     validate_positive_number(screen_width,"Screen_Width")
     validate_sample_count(sample_count)
@@ -109,20 +120,22 @@ def generate_interference_pattern(
     screen_width: float,
     sample_count: int,
 ) -> tuple[list[float], list[float]]:
-    """Generate equally spaced positions across the detection screen.
+    """Generate the interference intensity distribution.
 
 Args:
-    screen_width: Total width of the screen in metres.
-    sample_count: Number of positions to generate.
+    slit_separation: Distance between the slits in metres.
+    screen_distance: Distance to the screen in metres.
+    wavelength: Wavelength of light in metres.
+    screen_width: Width of the screen in metres.
+    sample_count: Number of sampled screen positions.
 
 Returns:
-    list[float]: Screen positions centred around zero,
-        including both endpoints.
+    tuple[list[float], list[float]]:
+        Screen positions and their corresponding intensities.
 
 Raises:
     TypeError: If an argument has an invalid type.
-    ValueError: If the screen width is not finite or positive,
-        or the sample count is smaller than two.
+    ValueError: If an experimental parameter is invalid.
 """
 
     positions = generate_screen_positions(
