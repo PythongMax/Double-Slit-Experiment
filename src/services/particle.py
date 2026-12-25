@@ -1,18 +1,16 @@
 import random
 
 from src.maths_framework.probability import normalize_weights
+from src.maths_framework.validation import validate_number
 from src.services.screen import generate_interference_pattern
 
 
-def simulate_particles(
-    slit_separation: float,
-    screen_distance: float,
-    wavelength: float,
-    screen_width: float,
-    sample_count: int,
+def sample_detections(
+    positions: list[float],
+    intensities: list[float],
     particle_count: int,
 ) -> list[float]:
-    """Simulate photon detection positions on the screen."""
+    """Sample photons from an existing intensity distribution."""
 
     if isinstance(particle_count, bool) or not isinstance(
         particle_count, int
@@ -24,6 +22,38 @@ def simulate_particles(
             "Particle count must be between 1 and 100000"
         )
 
+    if not isinstance(positions, list) or not isinstance(
+        intensities, list
+    ):
+        raise TypeError("Positions and intensities must be lists")
+
+    if len(positions) != len(intensities):
+        raise ValueError(
+            "Positions and intensities must have equal lengths"
+        )
+
+    for position in positions:
+        validate_number(position, "Position")
+
+    probabilities = normalize_weights(intensities)
+
+    return random.choices(
+        positions,
+        weights=probabilities,
+        k=particle_count,
+    )
+
+
+def simulate_particles(
+    slit_separation: float,
+    screen_distance: float,
+    wavelength: float,
+    screen_width: float,
+    sample_count: int,
+    particle_count: int,
+) -> list[float]:
+    """Simulate photon detections using physical parameters."""
+
     positions, intensities = generate_interference_pattern(
         slit_separation,
         screen_distance,
@@ -32,12 +62,8 @@ def simulate_particles(
         sample_count,
     )
 
-    probabilities = normalize_weights(intensities)
-
-    detections = random.choices(
+    return sample_detections(
         positions,
-        weights=probabilities,
-        k=particle_count,
+        intensities,
+        particle_count,
     )
-
-    return detections

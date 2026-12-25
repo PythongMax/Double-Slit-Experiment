@@ -8,7 +8,7 @@ from PySide6.QtCore import Qt
 
 from src.gui.plot_canvas import PlotCanvas
 from src.services.screen import generate_interference_pattern
-from src.services.particle import simulate_particles
+from src.services.particle import sample_detections
 
 from PySide6.QtWidgets import (
     QMainWindow,
@@ -253,9 +253,10 @@ class MainWindow(QMainWindow):
                 **parameters
             )
 
-            detections = simulate_particles(
-                **parameters,
-                particle_count=particle_count,
+            detections = sample_detections(
+                positions,
+                intensities,
+                particle_count,
             )
 
             self._draw_wave(positions, intensities)
